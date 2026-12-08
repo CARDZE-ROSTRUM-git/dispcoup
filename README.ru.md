@@ -105,6 +105,65 @@ cargo build --release
 При первой сборке Cargo сам скачает все Rust-crate из `Cargo.toml` и
 `Cargo.lock`.
 
+### Debian/Ubuntu: готовый бинарник
+
+На чистом Debian или Ubuntu Rust не нужен, если используется готовый бинарник
+релиза. Установи инструменты backend:
+
+```bash
+sudo apt update
+sudo apt install curl ca-certificates x11-xserver-utils
+# KDE Wayland:
+sudo apt install libkscreen-bin
+# wlroots (если пакет доступен в версии Debian/Ubuntu):
+sudo apt install wlr-randr
+```
+
+Скачай и установи бинарник без `sudo`:
+
+```bash
+curl -fL -o /tmp/dispcoup \
+  https://github.com/CARDZE-ROSTRUM-git/dispcoup/releases/latest/download/dispcoup
+chmod +x /tmp/dispcoup
+mkdir -p ~/.local/bin
+install -m 755 /tmp/dispcoup ~/.local/bin/dispcoup
+rm -f /tmp/dispcoup
+dispcoup
+```
+
+Используй `libkscreen-bin` для KDE Wayland, `x11-xserver-utils` для X11 или
+`wlr-randr` для wlroots. В старых версиях Debian имена пакетов могут отличаться.
+
+### Debian/Ubuntu: сборка из исходников
+
+Установи компилятор, системные библиотеки и инструменты поворота:
+
+```bash
+sudo apt update
+sudo apt install build-essential pkg-config git curl ca-certificates \
+  libwayland-dev libx11-dev libxkbcommon-dev libegl1-mesa-dev \
+  libkscreen-bin x11-xserver-utils wlr-randr
+```
+
+Установи Rust и `rustfmt` в домашний каталог:
+
+```bash
+curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh
+source "$HOME/.cargo/env"
+rustup component add rustfmt
+```
+
+Скачай исходники и собери проект:
+
+```bash
+git clone https://github.com/CARDZE-ROSTRUM-git/dispcoup.git
+cd dispcoup
+cargo build --release
+./target/release/dispcoup
+```
+
+При первой сборке Cargo сам скачивает Rust-crate из `Cargo.toml` и `Cargo.lock`.
+
 ### Установка Rust
 
 ```bash

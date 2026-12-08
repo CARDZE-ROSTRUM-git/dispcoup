@@ -126,7 +126,74 @@ cargo build --release
 
 The first build downloads all Rust crates from `Cargo.toml`/`Cargo.lock`.
 
-### Other distributions
+### Debian/Ubuntu: ready-made binary
+
+For a clean Debian or Ubuntu installation, Rust is not needed when using the
+prebuilt release binary. Install the backend tools first:
+
+```bash
+sudo apt update
+sudo apt install curl ca-certificates x11-xserver-utils
+# KDE Wayland:
+sudo apt install libkscreen-bin
+# wlroots (if available in your Debian/Ubuntu release):
+sudo apt install wlr-randr
+```
+
+Download and install the binary without `sudo`:
+
+```bash
+curl -fL -o /tmp/dispcoup \
+  https://github.com/CARDZE-ROSTRUM-git/dispcoup/releases/latest/download/dispcoup
+chmod +x /tmp/dispcoup
+mkdir -p ~/.local/bin
+install -m 755 /tmp/dispcoup ~/.local/bin/dispcoup
+rm -f /tmp/dispcoup
+dispcoup
+```
+
+Use `libkscreen-bin` for KDE Wayland, `x11-xserver-utils` for X11, or
+`wlr-randr` for wlroots. Package names can differ on older Debian releases.
+
+### Debian/Ubuntu: build from source
+
+Install the compiler, native libraries and display backends:
+
+```bash
+sudo apt update
+sudo apt install build-essential pkg-config git curl ca-certificates \
+  libwayland-dev libx11-dev libxkbcommon-dev libegl1-mesa-dev \
+  libkscreen-bin x11-xserver-utils wlr-randr
+```
+
+Install Rust and rustfmt in your home directory:
+
+```bash
+curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh
+source "$HOME/.cargo/env"
+rustup component add rustfmt
+```
+
+Clone and build:
+
+```bash
+git clone https://github.com/CARDZE-ROSTRUM-git/dispcoup.git
+cd dispcoup
+cargo build --release
+./target/release/dispcoup
+```
+
+Cargo downloads the Rust crates from `Cargo.toml` and `Cargo.lock` during the
+first build.
+
+### Fedora
+
+See the package list above, then install Rust with rustup and use the same
+`git clone` and `cargo build --release` commands.
+
+### Arch Linux / EndeavourOS
+
+See the dedicated ready-made-binary and source-build instructions above.
 
 ```bash
 git clone https://github.com/CARDZE-ROSTRUM-git/dispcoup.git
