@@ -1,0 +1,13 @@
+[Desktop Entry]
+Type=Application
+Name=DispCoup
+Name[ru]=DispCoup
+Comment=DispCoup - rotate display 90/180/270 in a BIOS-style window
+Comment[ru]=Поворот экрана 90/180/270 в пиксельном окне в стиле BIOS
+Exec=dispcoup
+Icon=dispcoup
+Terminal=false
+Categories=Settings;HardwareSettings;System;
+Keywords=rotate;display;screen;monitor;поворот;экран;
+StartupNotify=false
+StartupWMClass=DispCoup

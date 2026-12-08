@@ -1,0 +1,9 @@
+/target
+/legacy
+*.log
+*.png
+*.jpg
+*.jpeg
+*.tmp
+.DS_Store
+PUBLISH_TO_GITHUB.md

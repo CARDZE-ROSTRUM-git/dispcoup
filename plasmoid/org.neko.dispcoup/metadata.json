@@ -1,0 +1,18 @@
+{
+    "KPackageStructure": "Plasma/Applet",
+    "KPlugin": {
+        "Authors": [
+            { "Name": "neko" }
+        ],
+        "Category": "System Information",
+        "Description": "DispCoup - BIOS-style display rotation window (90/180/270)",
+        "Description[ru]": "Пиксельное окно поворота экрана (90/180/270)",
+        "Icon": "preferences-desktop-display-randr",
+        "Id": "org.neko.dispcoup",
+        "License": "MIT",
+        "Name": "DispCoup",
+        "Name[ru]": "DispCoup",
+        "Version": "1.0"
+    },
+    "X-Plasma-API-Minimum-Version": "6.0"
+}

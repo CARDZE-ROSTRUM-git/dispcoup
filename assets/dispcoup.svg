@@ -1,0 +1,77 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#d8f2ff"/>
+      <stop offset="0.35" stop-color="#7cc8f5"/>
+      <stop offset="0.62" stop-color="#2b8ad6"/>
+      <stop offset="1" stop-color="#063f86"/>
+    </linearGradient>
+    <linearGradient id="glass" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#7fd2ff"/>
+      <stop offset="0.45" stop-color="#1f6fba"/>
+      <stop offset="1" stop-color="#06172e"/>
+    </linearGradient>
+    <linearGradient id="bezel" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffffff"/>
+      <stop offset="0.45" stop-color="#dbe9f5"/>
+      <stop offset="0.55" stop-color="#9fb6c8"/>
+      <stop offset="1" stop-color="#e8f3fb"/>
+    </linearGradient>
+    <linearGradient id="chrome" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#7a8b98"/>
+      <stop offset="0.3" stop-color="#ffffff"/>
+      <stop offset="0.55" stop-color="#c4d3de"/>
+      <stop offset="1" stop-color="#6a7b88"/>
+    </linearGradient>
+    <linearGradient id="sheen" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffffff" stop-opacity="0.85"/>
+      <stop offset="1" stop-color="#ffffff" stop-opacity="0"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="0.5" cy="0.35" r="0.7">
+      <stop offset="0" stop-color="#8fe0ff" stop-opacity="0.9"/>
+      <stop offset="1" stop-color="#0a2a52" stop-opacity="0"/>
+    </radialGradient>
+    <clipPath id="bgclip"><rect x="1" y="1" width="62" height="62" rx="13"/></clipPath>
+  </defs>
+
+  <!-- glossy aero background -->
+  <rect x="1" y="1" width="62" height="62" rx="13" fill="url(#sky)"/>
+  <g clip-path="url(#bgclip)">
+    <ellipse cx="18" cy="8" rx="46" ry="16" fill="url(#sheen)" opacity="0.85"/>
+    <ellipse cx="52" cy="50" rx="34" ry="26" fill="#ffffff" opacity="0.10"/>
+    <path d="M2 46 C18 38 34 54 62 44 L62 63 L2 63 Z" fill="#5fd0ff" opacity="0.18"/>
+  </g>
+  <rect x="1.5" y="1.5" width="61" height="61" rx="12.5" fill="none" stroke="#ffffff" stroke-opacity="0.55"/>
+
+  <!-- monitor bezel -->
+  <rect x="8" y="14" width="48" height="31" rx="4" fill="url(#bezel)"/>
+  <rect x="8.7" y="14.7" width="46.6" height="29.6" rx="3.4" fill="none" stroke="#85a0b4" stroke-opacity="0.5"/>
+
+  <!-- glass screen -->
+  <rect x="11" y="17" width="42" height="25" rx="2.2" fill="url(#glass)"/>
+  <rect x="11" y="17" width="42" height="25" rx="2.2" fill="url(#glow)"/>
+  <!-- screen content -->
+  <rect x="15" y="22" width="14" height="2" fill="#eaf9ff" opacity="0.95"/>
+  <rect x="15" y="27" width="20" height="2" fill="#bfe9ff" opacity="0.8"/>
+  <rect x="15" y="32" width="11" height="2" fill="#8fd6ff" opacity="0.7"/>
+  <rect x="37" y="22" width="12" height="12" rx="1" fill="#0a2f5c" opacity="0.55"/>
+  <rect x="39" y="24" width="8" height="8" rx="1" fill="#7fe3ff" opacity="0.9"/>
+
+  <!-- rotation arrow -->
+  <g fill="none" stroke="url(#chrome)" stroke-width="3.4" stroke-linecap="round">
+    <path d="M46 35 A13 13 0 0 1 30 48"/>
+  </g>
+  <path d="M27 43 L34 48 L27 53 Z" fill="#ffffff"/>
+
+  <!-- specular sheen on glass -->
+  <path d="M12 17 L53 17 L53 25 C40 31 24 31 12 25 Z" fill="#ffffff" opacity="0.28"/>
+
+  <!-- chrome stand -->
+  <rect x="27" y="45" width="10" height="6" fill="url(#chrome)"/>
+  <rect x="20" y="51" width="24" height="4" rx="1.6" fill="url(#chrome)"/>
+  <rect x="20" y="51" width="24" height="1.4" rx="0.7" fill="#ffffff" opacity="0.75"/>
+
+  <!-- power led -->
+  <circle cx="56" cy="41" r="1.6" fill="#a8ffcf"/>
+  <circle cx="56" cy="41" r="3" fill="#7dffbe" opacity="0.25"/>
+</svg>
